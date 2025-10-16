@@ -1,74 +1,53 @@
-#  HNG Stage 0 — Backend Task
+🐱 Cat Facts FastAPI Project
 
-## Description
-This is my **HNG Stage 0** project built with **FastAPI**.  
-It provides two endpoints:
-- `/` → redirects to `/me`
-- `/me` → returns my personal information and a random cat fact from an external API.
+A simple FastAPI project that serves a profile endpoint and fetches a random cat fact dynamically from an external API.
+This project demonstrates RESTful API design, JSON response formatting, and integration with third-party APIs.
 
-## Documentation
-The api documentation can be found at **/me** endpoint
+🚀 Features
 
+Returns your personal profile information (name, email, stack, etc.)
 
-##  Features
-- Built with **FastAPI**
-- Uses **httpx** to fetch data from an external API
-- Includes **rate limiting** with `slowapi`
-- Supports **CORS**
-- Returns responses in **JSON format**
-- Timestamp uses **UTC ISO 8601 format**
+Fetches a random cat fact from an external API
 
+Formats data into a structured JSON response
 
+Handles errors gracefully
 
-## Dependencies
-- FastAPI
-- httpx
-- slowapi
-- uvicorn
+Ready for deployment on Fly.io, Railway, or Render
 
-## Local Setup Instructions
-To run the project locally follow the steps below
+🧩 Project Structure
+cat_facts_api/
+│
+├── main.py                # Entry point of the FastAPI app
+├── requirements.txt       # Python dependencies
+├── README.md              # Project documentation
+└── __pycache__/           # Auto-generated cache files
 
-### 1. Clone the repo
-```
-git clone https://github.com/SlackOps01/project-0.git
-cd project-0
-```
+⚙️ Setup Instructions
+1. Clone the repository
+git clone <your-repo-url>
+cd cat_facts_api
 
-### 2. Create and activate a new virtual environment
-```
+2. Create and activate a virtual environment
+# Install virtualenv if not installed
+pip install virtualenv
+
+# Create environment
 python -m venv venv
-source venv/bin/activate # On Mac-Os and Linix
-./venv/scripts/activate # On Windows
-```
 
-### 3. Install dependencies
-```
+# Activate environment
+# On Windows
+venv\Scripts\activate
+# On Mac/Linux
+source venv/bin/activate
+
+3. Install dependencies
 pip install -r requirements.txt
-```
 
-### 4. Run the application
-```
-uvicorn app:app --reload
-```
-
-### 5. Access the application
-Visit https://localhost:8000/me
-
-### 6. Example Response
-```
-{
-  "status": "success",
-  "user": {
-    "email": "me@olanrewajusholarin.com",
-    "name": "Olanrewaju Sholarin",
-    "stack": "Python/FastAPI"
-  },
-  "timestamp": "2025-10-16T09:45:00Z",
-  "fact": "Cats sleep for 70% of their lives."
-}
-```
+4. Run the application
+uvicorn main:app --host 0.0.0.0 --port 8000
 
 
-
-
+Then visit:
+👉 http://127.0.0.1:8000
+ or http://0.0.0.0:8000
